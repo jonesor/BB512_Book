@@ -91,14 +91,14 @@ Write down your answers, then check them against your results at the end.
 
 You are provided with two datasets for wing length (mm) in a small songbird. Each row is one family: `Midparent_value` is the mean wing length of the two parents, and `Offspring_value` is the wing length of one of their offspring, measured as an adult. Each dataset contains 100 families.
 
-[Data set 1](https://www.dropbox.com/scl/fi/8oe1can46pshxojw1p29m/heritability_pop1.csv?rlkey=ssg6ymzr85gkrzw9e1y63ghzu&dl=0)
+[Data set 1](https://github.com/jonesor/BB512_Book/raw/main/data/heritability_pop1.csv)
 
-[Data set 2](https://www.dropbox.com/scl/fi/yoy0x7kczvlr1eku5057m/heritability_pop2.csv?rlkey=30hta1di8v6w93ghbhq09dlbm&dl=0)
+[Data set 2](https://github.com/jonesor/BB512_Book/raw/main/data/heritability_pop2.csv)
 
 The same two files are also on itslearning, in the plan for the *Polygenic Inheritance and Quantitative Genetics* lecture, as CSV files and as Excel files (`.xlsx`). Use whichever you prefer.
 
 1) Download the first data set and import it into RStudio:
-    a) Download `heritability_pop1.csv` (or `heritability_pop1.xlsx`) from the link above or from itslearning. On the Dropbox page, click **Download**. Save the file somewhere you will find it again, for example a folder for this course, and make a note of where it is.
+    a) Download `heritability_pop1.csv` (or `heritability_pop1.xlsx`) from the link above or from itslearning. If the file opens as text in your browser, go back, right-click the link and choose **Save Link As...** (or **Download Linked File**) instead. Save the file somewhere you will find it again, for example a folder for this course, and make a note of where it is.
     b) In RStudio, go to the **Environment** pane (top right) and click **Import Dataset**. Choose **From Text (readr)...** for the CSV file, or **From Excel...** for the Excel file. (If RStudio asks to install a package, click **Yes**.)
     c) Click **Browse...**, find the file you downloaded and click **Open**. The preview should show two columns, `Midparent_value` and `Offspring_value`.
     d) Under **Import Options**, change **Name** to `pop_1`. The starter code below uses this name.

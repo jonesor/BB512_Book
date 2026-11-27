@@ -76,7 +76,7 @@ $N_{t+1} = 81.9$: in this poor year the population shrinks by about 18%. Next ye
 
 ::: {.do-something}
 
-Use the Excel worksheet, [StochasticPopulationGrowth.xlsx](https://www.dropbox.com/s/1wpixbpgwlh54f0/StochasticPopulationGrowth.xlsx?dl=1), to study how stochastic population growth works with this simple model.
+Use the Excel worksheet, [Stochastic_Population_Growth.xlsx](https://github.com/jonesor/BB512_Book/raw/main/practical_files/Stochastic_Population_Growth.xlsx), to study how stochastic population growth works with this simple model.
 :::
 
 

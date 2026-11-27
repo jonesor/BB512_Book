@@ -61,7 +61,7 @@ The population grows quickly at first, then slows as it approaches `K`. This pro
 In this exercise, you will explore how changes in key parameters affect population dynamics using the logistic growth model. Follow the steps below to guide your analysis.
 
 1. **Download the Excel File**  
-   Download and open the Excel file: [`Basic Logistic Growth.xlsx`](https://www.dropbox.com/s/oxxyyn4zf4wsvkg/Basic%20Logistic%20Growth.xlsx?dl=1).
+   Download and open the Excel file: [`Basic_Logistic_Growth.xlsx`](https://github.com/jonesor/BB512_Book/raw/main/practical_files/Basic_Logistic_Growth.xlsx).
 
 2. **Familiarise Yourself with the Spreadsheet**  
    In the file, you’ll see three sections:

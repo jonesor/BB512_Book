@@ -75,7 +75,7 @@ In Figure 1 the population rises quickly and settles at $K$, overshooting it onl
 - Task 5: start with a small r_m (smooth convergence), add a 1-step lag to show damped oscillations, then raise r_m to about 1.2 to show sustained cycles. Discuss how time lags make population dynamics hard to predict and manage.
 -->
 
-Download the Excel file [`Deeper Into Logistic Growth.xlsx`](https://www.dropbox.com/s/4xq399z7skl1akv/Deeper%20into%20Logistic%20Growth.xlsx?dl=1).
+Download the Excel file [`Deeper_Into_Logistic_Growth.xlsx`](https://github.com/jonesor/BB512_Book/raw/main/practical_files/Deeper_Into_Logistic_Growth.xlsx).
 
 Look at the `BasicLogistic` worksheet and work through the following tasks:
 

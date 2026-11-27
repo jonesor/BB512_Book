@@ -60,7 +60,7 @@ Note that $r_c = \ln(R_0)/T$ is an approximation to the intrinsic rate of increa
 
 ## Your task
 
-Download and open the Excel file [`Life_Tables_Exercises.xlsx`](https://www.dropbox.com/scl/fi/rriwgom15g2i6mtvm7p77/Life_Tables_Exercises.xlsx?rlkey=09zk9ilepb1sa4bngi8dmdrwc&dl=1).
+Download and open the Excel file [`Life_Tables_Exercises.xlsx`](https://github.com/jonesor/BB512_Book/raw/main/practical_files/Life_Tables_Exercises.xlsx).
 
 The file has three worksheets: “*Life table*”, “*Survivorship Curves*” and “*Worked example*”.
 

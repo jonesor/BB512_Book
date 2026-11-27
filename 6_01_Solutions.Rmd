@@ -93,7 +93,7 @@ With a small "offspring-distance", offspring stay close to their parents, so bug
 
 ## Solutions: Geometric growth
 
-You can find the completed Excel file [here](https://www.dropbox.com/s/sfxu1lbrxyqt462/GeometricGrowth%20-%20complete.xlsx?dl=1). 
+You can find the completed Excel file [here](https://github.com/jonesor/BB512_Book/raw/main/practical_files/Geometric_Growth_Complete.xlsx). 
 
 Take home messages:
 
@@ -122,7 +122,7 @@ Answers to the questions:
 
 ## Solutions: Estimating Population Growth Rate
 
-You can find the completed Excel file [here](https://www.dropbox.com/scl/fi/sxvtkuwxs0mn9ohgwh0ot/EstimatingGrowth_completed.xlsx?rlkey=lzefpmqt3ishxze4weoy9nz65&dl=1). 
+You can find the completed Excel file [here](https://github.com/jonesor/BB512_Book/raw/main/practical_files/Estimating_Growth_Completed.xlsx). 
 
 1. What does the log-transformed plot of population size over time tell you about the population's growth trend? Does the population grow exponentially?
 
@@ -151,7 +151,7 @@ You can find the completed Excel file [here](https://www.dropbox.com/scl/fi/sxvt
 
 ## Solutions: Stochastic population growth
 
-You can find the completed Excel file [here](https://www.dropbox.com/s/baao06vi0c0quns/StochasticPopulationGrowth-complete.xlsx?dl=1).
+You can find the completed Excel file [here](https://github.com/jonesor/BB512_Book/raw/main/practical_files/Stochastic_Population_Growth_Complete.xlsx).
 
 Take home messages:
 
@@ -318,7 +318,7 @@ The take home messages for this exercise are that life tables are a rich source 
 
 You should understand the relationship between mortality risk and survivorship curve. In other words, you should be able to describe, or do a rough sketch of mortality risk with age, if you have a survivorship curve (or vice versa).
 
-The completed Excel spreadsheet is [here](https://www.dropbox.com/scl/fi/tsvfeezeiz7z6j7b9jrju/Life_Tables_Exercise_Complete.xlsx?rlkey=ius84aakppl11oqvdw5ksnlyp&dl=1).
+The completed Excel spreadsheet is [here](https://github.com/jonesor/BB512_Book/raw/main/practical_files/Life_Tables_Exercise_Complete.xlsx).
 
 ### Answers to the questions
 
@@ -429,7 +429,7 @@ In both cases the element you changed shows the biggest change in contribution, 
 
 ## Solutions: How many eggs should a bird lay?
 
-You can find a completed Excel spreadsheet [here](https://www.dropbox.com/scl/fi/c6f1j0g8yoqx2c5o8m98k/How_Many_Eggs_Answers.xlsx?rlkey=ru8jhmcfaxa33ijqgqo6etpu5&dl=0).
+You can find a completed Excel spreadsheet [here](https://github.com/jonesor/BB512_Book/raw/main/practical_files/How_Many_Eggs_Answers.xlsx).
 
 The expected numbers of surviving chicks for clutches of 1 to 10 eggs are 0.9, 1.7, 2.46, **2.8**, 2.5, 1.8, 1.54, 1.2, 0.9 and 0.5, so the optimum is **4 eggs**. Laying 10 eggs gives only 0.5 surviving chicks on average.
 
@@ -1087,7 +1087,7 @@ Take-home messages:
 
 ## Solutions: The legend of Ambalappuzha
 
-You can find the completed Excel file [here](https://www.dropbox.com/s/ybe5qhmfltuhoyv/RiceOnAChessboard_completed.xlsx?dl=1).
+You can find the completed Excel file [here](https://github.com/jonesor/BB512_Book/raw/main/practical_files/Rice_On_A_Chessboard_Completed.xlsx).
 
 **How much rice?** The 64 squares hold $2^{64} - 1 = 1.84 \times 10^{19}$ grains of rice. At 25 mg (0.000025 kg) per grain, that is about $4.6 \times 10^{14}$ kg (461 billion tonnes): hundreds of times the world's annual rice production.
 

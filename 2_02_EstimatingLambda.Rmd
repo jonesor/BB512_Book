@@ -97,7 +97,7 @@ This indicates a population growing by about 8.3% per time step.
 
 **Step 1: Download and Open the Data**
 
-- Download the provided Excel file: [`EstimatingGrowth.xlsx`](https://www.dropbox.com/scl/fi/k9z32wndllofihsyhj728/EstimatingGrowth.xlsx?rlkey=7gukyzvdm4pv1wsbnljfymvx1&dl=1).
+- Download the provided Excel file: [`Estimating_Growth.xlsx`](https://github.com/jonesor/BB512_Book/raw/main/practical_files/Estimating_Growth.xlsx).
 - Open the file in Excel to view the population data for a species recorded annually over a 25-year period.
 - Danish Excel: `LN` is the same, `EXP` is `EKSP` and `SLOPE` is `HÆLDNING`; decimals use a comma and arguments are separated by `;`. The trendline menu items are "Tilføj tendenslinje" and "Vis ligning i diagram".
 

@@ -60,7 +60,7 @@ Plotting $N_t$ against $t$ gives a curve, while plotting $\ln(N_t)$ against $t$ 
 
 ## Your task
 
-Download and open the Excel file [`GeometricGrowth.xlsx`](https://www.dropbox.com/s/xxx05sckvop5i52/GeometricGrowth.xlsx?dl=1).
+Download and open the Excel file [`Geometric_Growth.xlsx`](https://github.com/jonesor/BB512_Book/raw/main/practical_files/Geometric_Growth.xlsx).
 
 Danish Excel: `LN` is the same, `EXP` is `EKSP` and `SLOPE` is `HÆLDNING`; decimals use a comma (`0,0953`) and arguments are separated by `;` rather than `,`.
 
