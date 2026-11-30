@@ -37,5 +37,5 @@ make(S + "meerkats.jpg", "images/title_meerkats.jpg", "title", focus=(0.42, 0.5)
 make(S + "babbler.jpg", "images/babbler.jpg", "half", focus=(0.5, 0.3))
 make(S + "mole_rat.jpg", "images/mole_rat.jpg", "half", "fit")      # CC BY-NC-ND: not cropped
 make(S + "bighorn_rams.jpg", "images/ritual_fights.jpg", "takeaway", "fit")  # lions dropped: shows an escalated fight
-pair(S + "harris_hawk.jpg", S + "green_pigeon.jpg", "images/hawk_dove.jpg", "half", vertical=True)
+pair(S + "sparrowhawk.jpg", S + "collared_dove.jpg", "images/hawk_dove.jpg", "half", vertical=True)
 make(S + "speckled_wood.jpg", "images/speckled_wood.jpg", "half", focus=(0.5, 0.5))
