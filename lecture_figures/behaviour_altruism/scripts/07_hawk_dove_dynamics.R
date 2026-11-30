@@ -47,7 +47,7 @@ traj <- do.call(rbind, lapply(c(0.02, 0.25, 0.9, 0.99), function(p0) {
 right <- ggplot(traj, aes(gen, p, group = start)) +
   geom_hline(yintercept = pstar, linetype = "dashed", colour = bb512$grey, linewidth = 0.6) +
   geom_line(colour = bb512$forest, linewidth = 1.3) +
-  annotate("text", x = 40, y = pstar + 0.06, label = "ESS: 58% Hawks", hjust = 1, family = fam, size = 5.2, colour = bb512$ink) +
+  annotate("text", x = 40, y = pstar + 0.06, label = "Stable mix: 58% Hawks", hjust = 1, family = fam, size = 5.2, colour = bb512$ink) +
   scale_y_continuous(limits = c(0, 1), breaks = seq(0, 1, 0.25), labels = c("0", "0.25", "0.5", "0.75", "1")) +
   labs(x = "Generation", y = "Frequency of Hawks") +
   theme_bb512()
