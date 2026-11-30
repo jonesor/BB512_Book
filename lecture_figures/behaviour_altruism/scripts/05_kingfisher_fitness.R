@@ -5,7 +5,7 @@
 source("R/theme_bb512.R")
 library(ggplot2)
 fam <- "Avenir Next"
-kf <- data.frame(status = c("Breeder\n(only ~5% of yearlings)", "Primary helper\n(helps parents)", "Secondary helper\n(helps non-kin)", "Delayer\n(no help)"),
+kf <- data.frame(status = c("Breeder\n(only ~5% of yearling males)", "Primary helper\n(helps parents)", "Secondary helper\n(helps mostly non-kin)", "Delayer\n(no help)"),
                  direct = c(1.76, 0.42, 0.87, 0.30), indirect = c(0, 0.65, 0.05, 0))
 kf$status <- factor(kf$status, levels = rev(kf$status))
 long <- rbind(data.frame(status = kf$status, part = "Direct", value = kf$direct),
@@ -23,5 +23,6 @@ p <- ggplot(long, aes(value, status, fill = part)) +
   labs(x = "Fitness over first two years (offspring × r)", y = NULL) +
   theme_bb512() +
   theme(panel.grid.major.y = element_blank(), panel.grid.major.x = element_line(colour = bb512$grid, linewidth = 0.5),
-        axis.text.y = element_text(colour = bb512$ink, size = 15, lineheight = 0.9), axis.line.y = element_blank())
+        axis.text.y = element_text(colour = bb512$ink, size = 15, lineheight = 0.9), axis.line.y = element_blank(),
+        axis.title.x = element_text(hjust = 1))
 save_bb512(p, "05_kingfisher_fitness", layout = "takeaway")
