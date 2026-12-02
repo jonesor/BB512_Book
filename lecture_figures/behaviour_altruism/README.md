@@ -13,7 +13,7 @@ Run all figures from the repository root with `Rscript lecture_figures/render_al
 | `04_relatedness_pedigree.R` | 13 | `half` | r from "You" to relatives in an outbred family | Schematic |
 | `05_kingfisher_fitness.R` | 19 | `takeaway` | Direct + indirect fitness of yearling male pied kingfishers (Reyer 1990, Neal Table 19.3) | Empirical |
 | `06_haplodiploidy.R` | 20 | `half` | Worker's relatedness to daughter, sister, brother, sister under multiple mating | Analytical |
-| `07_hawk_dove_dynamics.R` | 31 | `full` | Payoff to Hawk and Dove against p; replicator dynamics converging on p* = 7/12 (B = 50, C = 100, D = 10) | Analytical + deterministic iteration |
+| `07_hawk_dove_dynamics.R` | 31 | `full` | Payoff to Hawk and Dove against p; replicator dynamics converging on p* = B/C = 0.5 (B = 50, C = 100, D = 0) | Analytical + deterministic iteration |
 
 `images/prepare_images.py` crops or letterboxes photographs to their placeholder sizes (sources in `images/source/`, credits in `images/CREDITS.md`). `build_deck.py` builds the PPTX from `BB512_Theme.pptx`, including speaker notes:
 

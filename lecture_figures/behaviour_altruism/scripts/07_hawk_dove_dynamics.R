@@ -1,13 +1,14 @@
-# Hawk-Dove game with B = 50, C = 100, D = 10 (Neal 2004 Example 19.2).
+# Hawk-Dove game with B = 50, C = 100 and no display cost (D = 0; the classic Maynard Smith game,
+# as in the practical). Neal (2004) Example 19.2 adds D = 10, which moves p* to 7/12.
 # Left: ANALYTICAL expected payoff to Hawk and to Dove against p, the frequency of Hawks.
-#   W_H = -25p + 50(1 - p);  W_D = 15(1 - p).  They are equal at p* = 35/60 = 7/12.
+#   W_H = -25p + 50(1 - p);  W_D = 25(1 - p).  They are equal at p* = B/C = 1/2.
 # Right: DETERMINISTIC discrete-generation replicator dynamics, p' = p (w0 + W_H) / mean, with
 #   baseline fitness w0 = 50 so that all fitnesses are positive (the choice of w0 changes the
 #   speed, not the equilibrium). Infinite population, asexual inheritance of strategy, random encounters.
 source("R/theme_bb512.R")
 library(ggplot2)
 fam <- "Avenir Next"
-B <- 50; C <- 100; D <- 10; w0 <- 50
+B <- 50; C <- 100; D <- 0; w0 <- 50
 a <- (B - C) / 2; b <- B; c <- 0; d <- B / 2 - D
 pstar <- (b - d) / ((b - d) + (c - a))
 
@@ -20,8 +21,8 @@ left <- ggplot(pay, aes(p, W, colour = s)) +
   geom_vline(xintercept = pstar, linetype = "dashed", colour = bb512$grey, linewidth = 0.6) +
   geom_line(linewidth = 1.4) +
   annotate("text", x = 0.16, y = 46, label = "Hawk", hjust = 0, family = fam, size = 5.6, colour = bb512$clay, fontface = "bold") +
-  annotate("text", x = 0.04, y = 20.5, label = "Dove", hjust = 0, family = fam, size = 5.6, colour = bb512$blue, fontface = "bold") +
-  annotate("text", x = pstar + 0.02, y = 49, label = "p* = 7/12", hjust = 0, family = fam, size = 5.2, colour = bb512$ink) +
+  annotate("text", x = 0.04, y = 31, label = "Dove", hjust = 0, family = fam, size = 5.6, colour = bb512$blue, fontface = "bold") +
+  annotate("text", x = pstar + 0.02, y = 49, label = "p* = B/C = 0.5", hjust = 0, family = fam, size = 5.2, colour = bb512$ink) +
   annotate("segment", x = 0.2, xend = 0.45, y = -16, yend = -16, colour = bb512$ink, linewidth = 0.8,
            arrow = arrow(length = unit(0.1, "in"), type = "closed")) +
   annotate("segment", x = 0.97, xend = 0.72, y = 24, yend = 24, colour = bb512$ink, linewidth = 0.8,
@@ -47,7 +48,7 @@ traj <- do.call(rbind, lapply(c(0.02, 0.25, 0.9, 0.99), function(p0) {
 right <- ggplot(traj, aes(gen, p, group = start)) +
   geom_hline(yintercept = pstar, linetype = "dashed", colour = bb512$grey, linewidth = 0.6) +
   geom_line(colour = bb512$forest, linewidth = 1.3) +
-  annotate("text", x = 40, y = pstar + 0.06, label = "Stable mix: 58% Hawks", hjust = 1, family = fam, size = 5.2, colour = bb512$ink) +
+  annotate("text", x = 40, y = pstar + 0.1, label = "Stable mix: 50% Hawks", hjust = 1, family = fam, size = 5.2, colour = bb512$ink) +
   scale_y_continuous(limits = c(0, 1), breaks = seq(0, 1, 0.25), labels = c("0", "0.25", "0.5", "0.75", "1")) +
   labs(x = "Generation", y = "Frequency of Hawks") +
   theme_bb512()

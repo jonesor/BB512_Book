@@ -54,7 +54,7 @@ hd <- function(B, C, D) {
               dimnames = list(c("Hawk", "Dove"), c("vs Hawk", "vs Dove")))
   m
 }
-for (sc in list(c(50, 25, 10), c(50, 100, 10), c(4, 3, 0))) {
+for (sc in list(c(50, 25, 0), c(50, 100, 0), c(50, 25, 10), c(50, 100, 10), c(4, 3, 0))) {
   m <- hd(sc[1], sc[2], sc[3])
   cat(sprintf("\nB = %g, C = %g, D = %g\n", sc[1], sc[2], sc[3])); print(m)
   cat("Hawk invades Doves?", m["Hawk", "vs Dove"] > m["Dove", "vs Dove"],
@@ -67,7 +67,8 @@ for (sc in list(c(50, 25, 10), c(50, 100, 10), c(4, 3, 0))) {
     cat("General formula (B/2 + D)/(C/2 + D) =", (sc[1] / 2 + sc[3]) / (sc[2] / 2 + sc[3]), "\n")
   }
 }
-cat("\nWith D = 0 (classic Maynard Smith): p* = B/C, e.g. B = 50, C = 100 ->", 50 / 100, "\n")
+cat("\nWith D = 0 (classic Maynard Smith, used in the lecture since Dec 2026): p* = B/C, e.g. B = 50, C = 100 ->", 50 / 100, "\n")
+cat("Escalated (Hawk-Hawk) encounters at p* = 0.5:", 0.5^2, "\n")
 
 cat("\n--- Hawk-Dove-Bourgeois, B = 50, C = 100, D = 10 (Neal Table 19.5) ---\n")
 a <- -25; b <- 50; c <- 0; d <- 15
