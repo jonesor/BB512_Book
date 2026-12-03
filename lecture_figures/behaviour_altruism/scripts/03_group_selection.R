@@ -1,7 +1,7 @@
 # Naive group selection for an altruism allele: schematic as two short time sequences.
-# A (within one group): a new altruist is removed by selection within the group.
-# B (between groups): drift fixes altruism in a tiny group, the group grows and founds new
-# groups, a selfish migrant arrives, and selfish types take over.
+# A (within one group): helping is costly, so a new altruist is less fit and is lost.
+# B (between groups): a group of altruists grows faster and founds new groups, a selfish
+# migrant arrives, and selfish types (no cost) out-breed the altruists and take over.
 # Clay circles = altruists; sage triangles = selfish (shape as well as colour, for colour-blind
 # readers). Drawn on one canvas in inches so arrows, headers and legend sit between panels.
 # Random dot positions, seed 17. Not data.
@@ -38,8 +38,8 @@ arrow_seg <- function(x, y, xend, yend, lw = 0.6) {
 }
 
 # Panel centres
-xa <- c(0.95, 2.75)                 # block A
-xb <- c(4.95, 6.75, 8.65, 10.45)    # block B
+xa <- c(0.90, 2.95)                 # block A
+xb <- c(5.35, 7.75, 10.15)          # block B
 divider <- 3.95
 
 groups <- list(); dots <- list()
@@ -49,17 +49,15 @@ add <- function(g, d) { groups[[length(groups) + 1]] <<- g; dots[[length(dots) +
 d <- dots_in(xa[1], yc, R, 22, "self"); d$type[1] <- "alt"; add(circ(xa[1], yc, R), d)
 # A2: the altruist has gone
 add(circ(xa[2], yc, R), dots_in(xa[2], yc, R, 22, "self"))
-# B1: drift fixes altruism in a tiny isolated group
-add(circ(xb[1], yc, 0.27), dots_in(xb[1], yc, 0.27, 4, "alt"))
-# B2: altruist group grows and founds new groups
-add(circ(xb[2] - 0.17, yc, 0.52), dots_in(xb[2] - 0.17, yc, 0.52, 15, "alt"))
-add(circ(xb[2] + 0.55, yc + 0.42, 0.19), dots_in(xb[2] + 0.55, yc + 0.42, 0.19, 2, "alt"))
-add(circ(xb[2] + 0.55, yc - 0.42, 0.19), dots_in(xb[2] + 0.55, yc - 0.42, 0.19, 2, "alt"))
-# B3: one selfish migrant arrives in an altruist group
-add(circ(xb[3], yc, R), dots_in(xb[3], yc, R, 20, "alt"))
-# B4: selfish types out-breed altruists and take over
-d <- dots_in(xb[4], yc, R, 22, "self"); d$type[sample(nrow(d), 4)] <- "alt"
-add(circ(xb[4], yc, R), d)
+# B1: an altruist group grows faster and founds new groups (labelled)
+add(circ(xb[1] - 0.30, yc, 0.52), dots_in(xb[1] - 0.30, yc, 0.52, 15, "alt"))
+add(circ(xb[1] + 0.58, yc + 0.45, 0.21), dots_in(xb[1] + 0.58, yc + 0.45, 0.21, 2, "alt"))
+add(circ(xb[1] + 0.58, yc - 0.45, 0.21), dots_in(xb[1] + 0.58, yc - 0.45, 0.21, 2, "alt"))
+# B2: one selfish migrant arrives in an altruist group
+add(circ(xb[2], yc, R), dots_in(xb[2], yc, R, 20, "alt"))
+# B3: selfish types out-breed altruists and take over
+d <- dots_in(xb[3], yc, R, 22, "self"); d$type[sample(nrow(d), 4)] <- "alt"
+add(circ(xb[3], yc, R), d)
 
 groups <- do.call(rbind, groups)
 dots <- do.call(rbind, dots)
@@ -67,12 +65,11 @@ dots$type <- factor(dots$type, levels = c("alt", "self"))
 
 captions <- data.frame(
   x = c(xa, xb),
-  lab = c("A new altruism\nmutation arises",
-          "Selection within the\ngroup removes it",
-          "Drift fixes it in a\ntiny, isolated group",
-          "Altruist groups grow\nand found new groups",
+  lab = c("An altruist arises.\nHelping is costly,\nso it is less fit",
+          "It leaves fewer\noffspring, so selection\nremoves it",
+          "A group of altruists grows\nfaster and founds new groups",
           "A selfish migrant\narrives",
-          "Selfish types out-breed\naltruists and take over")
+          "Selfish types pay no\ncost, out-breed altruists\nand take over")
 )
 
 cols <- c(alt = bb512$clay, self = bb512$sage)
@@ -94,22 +91,23 @@ p <- ggplot() +
   scale_shape_manual(values = shp, guide = "none") +
   # arrows between steps
   arrow_seg(xa[1] + R + 0.12, yc, xa[2] - R - 0.12, yc) +
-  arrow_seg(xb[1] + 0.40, yc, xb[2] - 0.80, yc) +
-  arrow_seg(xb[2] + 0.86, yc, xb[3] - R - 0.12, yc) +
-  arrow_seg(xb[3] + R + 0.12, yc, xb[4] - R - 0.12, yc) +
-  # founding arrows in B2
-  arrow_seg(xb[2] + 0.26, yc + 0.22, xb[2] + 0.38, yc + 0.32, lw = 0.5) +
-  arrow_seg(xb[2] + 0.26, yc - 0.22, xb[2] + 0.38, yc - 0.32, lw = 0.5) +
-  # incoming migrant in B3
-  annotate("point", x = xb[3] - 0.62, y = yc + 0.78, colour = bb512$sage, shape = 17,
+  arrow_seg(xb[1] + 0.92, yc, xb[2] - R - 0.14, yc) +
+  arrow_seg(xb[2] + R + 0.14, yc, xb[3] - R - 0.14, yc) +
+  # founding arrows and label in B1
+  arrow_seg(xb[1] + 0.12, yc + 0.24, xb[1] + 0.38, yc + 0.40, lw = 0.5) +
+  arrow_seg(xb[1] + 0.12, yc - 0.24, xb[1] + 0.38, yc - 0.40, lw = 0.5) +
+  annotate("text", x = xb[1] + 0.58, y = yc + 0.80, label = "new groups", family = fam,
+           size = 3.6, colour = bb512$grey) +
+  # incoming migrant in B2
+  annotate("point", x = xb[2] - 0.62, y = yc + 0.78, colour = bb512$sage, shape = 17,
            size = pt_size + 0.4) +
-  arrow_seg(xb[3] - 0.54, yc + 0.70, xb[3] - 0.40, yc + 0.52, lw = 0.5) +
+  arrow_seg(xb[2] - 0.54, yc + 0.70, xb[2] - 0.40, yc + 0.52, lw = 0.5) +
   # captions
   geom_text(data = captions, aes(x, y = 1.62, label = lab), family = fam, size = 4.1,
             colour = bb512$ink, lineheight = 0.92, vjust = 1) +
   # time arrows
   arrow_seg(xa[1] - 0.55, 0.82, xa[2] + 0.55, 0.82, lw = 0.4) +
-  arrow_seg(xb[1] - 0.55, 0.82, xb[4] + 0.55, 0.82, lw = 0.4) +
+  arrow_seg(xb[1] - 0.85, 0.82, xb[3] + 0.85, 0.82, lw = 0.4) +
   annotate("text", x = c(mean(xa), mean(xb)), y = 0.68, label = "time", family = fam,
            size = 3.8, colour = bb512$grey, vjust = 1) +
   # legend, drawn by hand so it appears once
