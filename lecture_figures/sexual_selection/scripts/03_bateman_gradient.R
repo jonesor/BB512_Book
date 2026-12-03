@@ -12,7 +12,7 @@ p <- ggplot(d, aes(mates, off, colour = sex)) +
   geom_errorbar(aes(ymin = off - err, ymax = off + err), width = 0.08, linewidth = 0.8) +
   geom_line(linewidth = 1.4) + geom_point(size = 3) +
   annotate("text", x = 2.55, y = 140, label = "Males", colour = bb512$forest, size = 5.5, hjust = 1) +
-  annotate("text", x = 2.9, y = 58, label = "Females", colour = bb512$clay, size = 5.5, hjust = 1) +
+  annotate("text", x = 2.95, y = 22, label = "Females: after the first mate,\nextra mates add little", colour = bb512$clay, size = 5, hjust = 1, lineheight = 0.9) +
   scale_colour_manual(values = c(Males = bb512$forest, Females = bb512$clay), guide = "none") +
   scale_x_continuous("Number of mates", breaks = 0:3) +
   scale_y_continuous("Number of offspring", limits = c(0, 160), breaks = seq(0, 160, 40)) +

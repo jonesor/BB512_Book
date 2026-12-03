@@ -52,3 +52,13 @@ save("anachronisms_grid.jpg", [
     (cell("tambalacoque_seeds_PeterMaas.jpg", hw, hh, 0.42, 0.8, 1.7), (0, H - hh)),
     (cell("dodo_skeleton_KKPCW.jpg", hw, hh, 0.5, 0.36), (W - hw, H - hh))])
 print("done")
+# Which interactions can coevolve?: mutualism (bumblebee on columbine) | brood parasitism (reed warbler feeding a cuckoo chick)
+save("interactions_pair.jpg", [
+    (cell("bumblebee_aquilegia_Roo72.jpg", hw, H, 0.36, 0.5), (0, 0)),
+    (cell("reed_warbler_cuckoo_PerHaraldOlsen.jpg", hw, H, 0.5, 0.5), (W - hw, 0))])
+# 30 cm hook: Wallace's 1867 illustration of a hawkmoth feeding at Angraecum | a 30 cm spur against a tape measure
+PW, PH, pw = 1700, 1400, (1700 - G) // 2
+out = Image.new("RGB", (PW, PH), BG)
+out.paste(cell("wallace_1867_moth_angraecum_TWWood.jpg", pw, PH, 0.5, 0.45), (0, 0))
+out.paste(cell("angraecum_spur_ruler_Orchideen100.jpg", pw, PH, 0.5, 0.5), (PW - pw, 0))
+out.save("darwin_orchid_pair.jpg", quality=92, dpi=(300, 300))
