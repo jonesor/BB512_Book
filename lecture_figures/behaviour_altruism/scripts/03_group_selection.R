@@ -1,76 +1,123 @@
-# Naive group selection for an altruism allele: schematic in five steps (after the previous
-# version of this lecture). Dots = individuals; circles = local groups (demes).
-# Clay circles = altruist allele carriers; sage triangles = selfish (shape as well as colour, for colour-blind readers). Random dot positions, seed 17. Not data.
+# Naive group selection for an altruism allele: schematic as two short time sequences.
+# A (within one group): a new altruist is removed by selection within the group.
+# B (between groups): drift fixes altruism in a tiny group, the group grows and founds new
+# groups, a selfish migrant arrives, and selfish types take over.
+# Clay circles = altruists; sage triangles = selfish (shape as well as colour, for colour-blind
+# readers). Drawn on one canvas in inches so arrows, headers and legend sit between panels.
+# Random dot positions, seed 17. Not data.
 source("R/theme_bb512.R")
 library(ggplot2)
 fam <- "Avenir Next"
 set.seed(17)
 
-dots_in <- function(cx, cy, r, n, type, min_d = 0.11) {
+W <- 11.733; H <- 4.25          # "fullbox" figure container
+R <- 0.62                       # radius of a standard group
+yc <- 2.45                      # centre line of the groups
+pt_size <- 2.1
+
+dots_in <- function(cx, cy, r, n, type, min_d = 0.085) {
   pts <- data.frame(x = numeric(0), y = numeric(0))
   tries <- 0
   while (nrow(pts) < n && tries < 5000) {
     tries <- tries + 1
-    a <- runif(1, 0, 2 * pi); rr <- (r - 0.09) * sqrt(runif(1))
+    a <- runif(1, 0, 2 * pi); rr <- (r - 0.07) * sqrt(runif(1))
     x <- cx + rr * cos(a); y <- cy + rr * sin(a)
-    if (nrow(pts) == 0 || min(sqrt((pts$x - x)^2 + (pts$y - y)^2)) > min_d) pts <- rbind(pts, data.frame(x, y))
+    if (nrow(pts) == 0 || min(sqrt((pts$x - x)^2 + (pts$y - y)^2)) > min_d)
+      pts <- rbind(pts, data.frame(x, y))
   }
   pts$type <- rep(type, length.out = nrow(pts))
   pts
 }
-circ <- function(cx, cy, r, id) {
+circ <- function(cx, cy, r) {
   t <- seq(0, 2 * pi, length.out = 100)
-  data.frame(x = cx + r * cos(t), y = cy + r * sin(t), id = id)
+  data.frame(x = cx + r * cos(t), y = cy + r * sin(t), id = paste(cx, cy, r))
 }
+arrow_seg <- function(x, y, xend, yend, lw = 0.6) {
+  annotate("segment", x = x, y = y, xend = xend, yend = yend, colour = bb512$ink,
+           linewidth = lw, arrow = arrow(length = unit(0.07, "in"), type = "closed"))
+}
+
+# Panel centres
+xa <- c(0.95, 2.75)                 # block A
+xb <- c(4.95, 6.75, 8.65, 10.45)    # block B
+divider <- 3.95
+
+groups <- list(); dots <- list()
+add <- function(g, d) { groups[[length(groups) + 1]] <<- g; dots[[length(dots) + 1]] <<- d }
+
+# A1: one new altruist in a large group
+d <- dots_in(xa[1], yc, R, 22, "self"); d$type[1] <- "alt"; add(circ(xa[1], yc, R), d)
+# A2: the altruist has gone
+add(circ(xa[2], yc, R), dots_in(xa[2], yc, R, 22, "self"))
+# B1: drift fixes altruism in a tiny isolated group
+add(circ(xb[1], yc, 0.27), dots_in(xb[1], yc, 0.27, 4, "alt"))
+# B2: altruist group grows and founds new groups
+add(circ(xb[2] - 0.17, yc, 0.52), dots_in(xb[2] - 0.17, yc, 0.52, 15, "alt"))
+add(circ(xb[2] + 0.55, yc + 0.42, 0.19), dots_in(xb[2] + 0.55, yc + 0.42, 0.19, 2, "alt"))
+add(circ(xb[2] + 0.55, yc - 0.42, 0.19), dots_in(xb[2] + 0.55, yc - 0.42, 0.19, 2, "alt"))
+# B3: one selfish migrant arrives in an altruist group
+add(circ(xb[3], yc, R), dots_in(xb[3], yc, R, 20, "alt"))
+# B4: selfish types out-breed altruists and take over
+d <- dots_in(xb[4], yc, R, 22, "self"); d$type[sample(nrow(d), 4)] <- "alt"
+add(circ(xb[4], yc, R), d)
+
+groups <- do.call(rbind, groups)
+dots <- do.call(rbind, dots)
+dots$type <- factor(dots$type, levels = c("alt", "self"))
+
+captions <- data.frame(
+  x = c(xa, xb),
+  lab = c("A new altruism\nmutation arises",
+          "Selection within the\ngroup removes it",
+          "Drift fixes it in a\ntiny, isolated group",
+          "Altruist groups grow\nand found new groups",
+          "A selfish migrant\narrives",
+          "Selfish types out-breed\naltruists and take over")
+)
+
 cols <- c(alt = bb512$clay, self = bb512$sage)
-shp <- c(alt = 16, self = 17)
-labs_key <- c(alt = "Altruist", self = "Selfish")
+shp  <- c(alt = 16, self = 17)
 
-panel <- function(groups, dots, extra = NULL, num, lab) {
-  dots$type <- factor(dots$type, levels = c("alt", "self"))
-  g <- ggplot() +
-    geom_polygon(data = groups, aes(x, y, group = id), fill = bb512$pale, colour = bb512$grey, linewidth = 0.6) +
-    geom_point(data = dots, aes(x, y, colour = type, shape = type), size = 2.6) +
-    scale_colour_manual(values = cols, labels = labs_key, name = NULL, drop = FALSE) +
-    scale_shape_manual(values = shp, labels = labs_key, name = NULL, drop = FALSE) +
-    annotate("text", x = 0, y = 1.45, label = num, family = fam, fontface = "bold", size = 7,
-             colour = bb512$gold) +
-    annotate("text", x = 0, y = -1.42, label = lab, family = fam, size = 4.95, colour = bb512$ink,
-             lineheight = 0.92, vjust = 1) +
-    coord_equal(xlim = c(-1.15, 1.15), ylim = c(-2.25, 1.65), expand = FALSE) +
-    theme_void() + theme(plot.background = element_rect(fill = bb512$bg, colour = NA))
-  if (!is.null(extra)) g <- g + extra
-  g
-}
+p <- ggplot() +
+  # block headers and divider
+  annotate("text", x = mean(xa), y = 3.92, label = "A  Within one group", family = fam,
+           fontface = "bold", size = 5.6, colour = bb512$forest) +
+  annotate("text", x = mean(xb), y = 3.92, label = "B  Between groups", family = fam,
+           fontface = "bold", size = 5.6, colour = bb512$forest) +
+  annotate("segment", x = divider, xend = divider, y = 0.75, yend = 4.05,
+           colour = bb512$grid, linewidth = 0.8) +
+  # groups and individuals
+  geom_polygon(data = groups, aes(x, y, group = id), fill = bb512$pale,
+               colour = bb512$grey, linewidth = 0.5) +
+  geom_point(data = dots, aes(x, y, colour = type, shape = type), size = pt_size) +
+  scale_colour_manual(values = cols, guide = "none") +
+  scale_shape_manual(values = shp, guide = "none") +
+  # arrows between steps
+  arrow_seg(xa[1] + R + 0.12, yc, xa[2] - R - 0.12, yc) +
+  arrow_seg(xb[1] + 0.40, yc, xb[2] - 0.80, yc) +
+  arrow_seg(xb[2] + 0.86, yc, xb[3] - R - 0.12, yc) +
+  arrow_seg(xb[3] + R + 0.12, yc, xb[4] - R - 0.12, yc) +
+  # founding arrows in B2
+  arrow_seg(xb[2] + 0.26, yc + 0.22, xb[2] + 0.38, yc + 0.32, lw = 0.5) +
+  arrow_seg(xb[2] + 0.26, yc - 0.22, xb[2] + 0.38, yc - 0.32, lw = 0.5) +
+  # incoming migrant in B3
+  annotate("point", x = xb[3] - 0.62, y = yc + 0.78, colour = bb512$sage, shape = 17,
+           size = pt_size + 0.4) +
+  arrow_seg(xb[3] - 0.54, yc + 0.70, xb[3] - 0.40, yc + 0.52, lw = 0.5) +
+  # captions
+  geom_text(data = captions, aes(x, y = 1.62, label = lab), family = fam, size = 4.1,
+            colour = bb512$ink, lineheight = 0.92, vjust = 1) +
+  # time arrows
+  arrow_seg(xa[1] - 0.55, 0.82, xa[2] + 0.55, 0.82, lw = 0.4) +
+  arrow_seg(xb[1] - 0.55, 0.82, xb[4] + 0.55, 0.82, lw = 0.4) +
+  annotate("text", x = c(mean(xa), mean(xb)), y = 0.68, label = "time", family = fam,
+           size = 3.8, colour = bb512$grey, vjust = 1) +
+  # legend, drawn by hand so it appears once
+  annotate("point", x = c(W / 2 - 1.05, W / 2 + 0.25), y = 0.22, shape = c(16, 17),
+           colour = c(bb512$clay, bb512$sage), size = 3.6) +
+  annotate("text", x = c(W / 2 - 0.9, W / 2 + 0.4), y = 0.22, label = c("Altruist", "Selfish"),
+           family = fam, size = 4.6, colour = bb512$ink, hjust = 0) +
+  coord_equal(xlim = c(0, W), ylim = c(0, H), expand = FALSE) +
+  theme_void() + theme(plot.background = element_rect(fill = bb512$bg, colour = NA))
 
-# 1 new mutation in a large group
-d1 <- dots_in(0, 0, 1, 45, "self"); d1$type[1] <- "alt"
-p1 <- panel(circ(0, 0, 1, 1), d1, num = "1", lab = "A new altruism\nmutation arises")
-# 2 lost by within-group selection
-d2 <- dots_in(0, 0, 1, 45, "self")
-p2 <- panel(circ(0, 0, 1, 1), d2, num = "2", lab = "Selection within the\ngroup removes it")
-# 3 drift fixes it in a tiny isolated group
-g3 <- rbind(circ(-0.45, 0.35, 0.55, 1), circ(0.55, -0.45, 0.32, 2))
-d3 <- rbind(dots_in(-0.45, 0.35, 0.55, 12, "self"), dots_in(0.55, -0.45, 0.32, 4, "alt"))
-p3 <- panel(g3, d3, num = "3", lab = "...unless drift fixes\nit in a tiny group")
-# 4 altruistic group grows and founds new groups
-g4 <- rbind(circ(-0.25, 0.1, 0.8, 1), circ(0.78, 0.82, 0.25, 2), circ(0.82, -0.62, 0.25, 3))
-d4 <- rbind(dots_in(-0.25, 0.1, 0.8, 30, "alt"), dots_in(0.78, 0.82, 0.25, 2, "alt"),
-            dots_in(0.82, -0.62, 0.25, 2, "alt"))
-ar4 <- list(annotate("segment", x = c(0.38, 0.4), y = c(0.45, -0.22), xend = c(0.56, 0.6),
-                     yend = c(0.68, -0.45), colour = bb512$ink, linewidth = 0.6,
-                     arrow = arrow(length = unit(0.08, "in"), type = "closed")))
-p4 <- panel(g4, d4, ar4, num = "4", lab = "The altruistic group\ngrows and spreads")
-# 5 selfish migrants invade and out-reproduce
-d5 <- dots_in(0, 0, 1, 40, "alt"); d5$type[sample(nrow(d5), 12)] <- "self"
-ar5 <- list(annotate("segment", x = -1.12, y = 1.1, xend = -0.72, yend = 0.72, colour = bb512$ink,
-                     linewidth = 0.6, arrow = arrow(length = unit(0.08, "in"), type = "closed")),
-            annotate("point", x = -1.05, y = 1.2, colour = bb512$sage, shape = 17, size = 2.6))
-p5 <- panel(circ(0, 0, 1, 1), d5, ar5, num = "5", lab = "...but selfish migrants\ninvade and win")
-
-p <- patchwork::wrap_plots(p1, p2, p3, p4, p5, nrow = 1, guides = "collect") &
-  guides(colour = guide_legend(override.aes = list(size = 4.5))) &
-  theme(plot.background = element_rect(fill = bb512$bg, colour = NA),
-        legend.position = "bottom", legend.text = element_text(size = 15, family = fam, colour = bb512$ink),
-        legend.margin = margin(0, 0, 0, 0))
-save_bb512(p, "03_group_selection", layout = "full")
+save_bb512(p, "03_group_selection", layout = "fullbox")
