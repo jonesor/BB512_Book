@@ -1,6 +1,6 @@
 # Naive group selection for an altruism allele: schematic as two short time sequences.
-# A (within one group): helping is costly, so a new altruist is less fit and is lost.
-# B (between groups): a group of altruists grows faster and founds new groups, a selfish
+# A (altruism cannot invade): helping is costly, so a new altruist is less fit and is lost.
+# B (altruism cannot persist): a group of altruists grows faster and founds new groups, a selfish
 # migrant arrives, and selfish types (no cost) out-breed the altruists and take over.
 # Clay circles = altruists; sage triangles = selfish (shape as well as colour, for colour-blind
 # readers). Drawn on one canvas in inches so arrows, headers and legend sit between panels.
@@ -77,9 +77,9 @@ shp  <- c(alt = 16, self = 17)
 
 p <- ggplot() +
   # block headers and divider
-  annotate("text", x = mean(xa), y = 3.92, label = "A  Within one group", family = fam,
+  annotate("text", x = mean(xa), y = 3.92, label = "A  Altruism can’t invade", family = fam,
            fontface = "bold", size = 5.6, colour = bb512$forest) +
-  annotate("text", x = mean(xb), y = 3.92, label = "B  Between groups", family = fam,
+  annotate("text", x = mean(xb), y = 3.92, label = "B  Altruism can’t persist", family = fam,
            fontface = "bold", size = 5.6, colour = bb512$forest) +
   annotate("segment", x = divider, xend = divider, y = 0.75, yend = 4.05,
            colour = bb512$grid, linewidth = 0.8) +
