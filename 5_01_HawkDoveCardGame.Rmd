@@ -2,20 +2,18 @@
 
 ## Background
 
-Game theory analyses interactions in which the payoff of a choice depends on what others choose. Maynard Smith and Price (1973) brought it into biology as *evolutionary* game theory, which does not assume that animals are rational. Instead, each individual follows a strategy, strategies are heritable, and payoffs are measured in fitness, so strategies that earn more spread through the population. One particularly fascinating example is the Hawk and Dove game. Representing two distinct strategies, the Hawk embodies aggression and assertiveness, always seeking to escalate conflicts and dominate opponents. On the other hand, the Dove adopts a more peaceful and conciliatory approach, aiming to avoid confrontations and achieve cooperative outcomes. 
+Game theory analyses interactions in which the payoff of a choice depends on what others choose. Maynard Smith and Price (1973) brought it into biology as *evolutionary* game theory, which does not assume that animals are rational. Instead, each individual follows a strategy, strategies are heritable, and payoffs are measured in fitness, so strategies that earn more spread through the population. One particularly fascinating example is the Hawk and Dove game. The Hawk strategy always escalates and fights for the resource; the Dove strategy displays but retreats at once if attacked.
 
-By studying the Hawk and Dove strategies we can gain insights into understanding the delicate balance between competition and cooperation, shedding light on the dynamics of conflicts and the evolution of cooperative behaviour in both the natural world and human societies. 
+The model asks a simple question with a surprising answer: when should animals fight, and when should they hold back? The answer depends on the costs and benefits. When fighting is cheap, Hawk wins. When fighting is costly, restraint evolves, and the population settles at a stable mix of Hawks and Doves.
 
-The simple model unravels the intricacies of strategic decision-making, with profound implications across various fields, from biology and social sciences to economics and politics.
-
-In this activity, you play the role of the strategies: you will play the hawk and dove game with a single partner and then with multiple partners to observe the hypothetical costs and benefits of antagonistic or cooperative behaviour, respectively. The whole class enters results into one shared, live spreadsheet as you play, so we can watch the class-wide patterns emerge on screen in real time, round by round, instead of waiting until after class to see what happened.
+In this activity you play the role of the strategies. With the same partner throughout, you play the Hawk and Dove game twice: first when fights are **cheap** (Game 1), then when fights are **costly** (Game 2). Only the cost of injury changes between the two games. Each game has its own shared, live spreadsheet, so we can watch the class-wide pattern emerge on screen as you play and compare it with the theoretical prediction.
 
 ::: {.do-something}
 Learning outcomes:
 
 - Understanding of the fundamental concepts of game theory and its application in analysing strategic interactions in competitive environments.
-- Ability to apply game theory concepts to real-world contexts in biology, or politics.
-- Appreciation of how simple models can be used to address complex biological or political decision making.
+- Ability to explain how the evolutionarily stable strategy (ESS) depends on the benefit of winning (B) and the cost of injury (C).
+- Appreciation of how simple models can be used to address complex biological decision making.
 - Practice generating a testable prediction from a simple model *before* collecting data, then checking it against real, live class results.
 :::
 
@@ -23,160 +21,142 @@ Learning outcomes:
 
 ### Inputs
 
-- Benefit: $B = 4$
-- Cost: $C = 3$
+- Benefit: $B = 4$ (both games)
+- Cost of injury: $C = 3$ (Game 1) and $C = 12$ (Game 2)
 
 ### Steps
 
-1. Compute Hawk-Hawk payoff: $(B-C)/2$.
-2. Compute Hawk-Dove payoff to Hawk: $B$ (and 0 to Dove).
-3. Compute Dove-Dove payoff: $B/2$ to each player.
+1. Compute the Hawk-Hawk payoff: $(B-C)/2$.
+2. Compute the Hawk-Dove payoff: $B$ to the Hawk and 0 to the Dove.
+3. Compute the Dove-Dove payoff: $B/2$ to each player.
 
 ### Output and interpretation
 
-Hawk-Hawk gives $0.5$ each, Hawk-Dove gives `4` to Hawk and `0` to Dove, and Dove-Dove gives `2` each.
+| | Game 1 ($C = 3$) | Game 2 ($C = 12$) |
+|---|---:|---:|
+| Hawk vs Hawk (each) | 0.5 | $-4$ |
+| Hawk vs Dove (to Hawk) | 4 | 4 |
+| Dove vs Hawk (to Dove) | 0 | 0 |
+| Dove vs Dove (each) | 2 | 2 |
+
+Only the Hawk-Hawk cell changes, but it changes from a small gain to a large loss.
 
 ::: {.do-something}
 **Link to the lecture: when does a mix of Hawks and Doves evolve?**
 
 The class game uses the lecture's payoff matrix with the display cost set to zero ($D = 0$). This is also the matrix in Neal's chapter "Animal Behaviour, Altruism and Limiting Aggression", where Dove-Dove pays $B/2 - D$.
 
-- If $B > C$ (as today, $B = 4$, $C = 3$), Hawk earns more than Dove whatever the opponent plays, so in a one-off encounter the evolutionarily stable strategy (ESS) is pure Hawk.
-- If $C > B$, neither pure strategy is stable. The ESS is a mix, with Hawks at frequency $p^* = B/C$, where Hawks and Doves earn the same on average. For example, with $B = 4$ and $C = 8$, $p^* = 0.5$. (With a display cost, as in the lecture's worked example, $p^* = (B/2 + D)/(C/2 + D)$, which gives 7/12.)
+- If $B > C$ (Game 1), Hawk earns more than Dove whatever the opponent plays, so the evolutionarily stable strategy (ESS) is pure Hawk.
+- If $C > B$ (Game 2), neither pure strategy is stable. The ESS is a mix, with Hawks at frequency $p^* = B/C$, where Hawks and Doves earn the same on average. (With a display cost, as in the lecture's worked example, $p^* = (B/2 + D)/(C/2 + D)$, which gives 7/12.)
 :::
 
+## The payoff tables
 
-## Your task
+The general payoff table looks like this (payoff to **you**, the row player):
 
-Before the activity starts, review the cost-benefit payoff table below to understand how to score the game.
-
-## The payoff table
-
-The general payoff table looks like this (payoff to **Player 1**):
-
-| Player 1 \ Player 2 | Hawk | Dove |
+| You \ Opponent | Hawk | Dove |
 |---|---:|---:|
 | Hawk | $(B-C)/2$ | $B$ |
 | Dove | $0$ | $B/2$ |
 
+Find the row for the card you played and the column for your opponent's card.
 
-You can determine the benefit by looking at the left column and choosing the row corresponding to the card you played. The box that corresponds to your partner's choice is in the top row. For this game, B equals four (4), and C equals three (3). So depending on the cards played, player one (i.e., you) would gain a score of two (2), four (4), zero (0), or one-half (0.5). Like this:
+**Game 1: cheap fights ($B = 4$, $C = 3$)**
 
-| Player 1 \ Player 2 | Hawk | Dove |
+| You \ Opponent | Hawk | Dove |
 |---|---:|---:|
 | Hawk | 0.5 | 4 |
 | Dove | 0 | 2 |
 
-### What does theory predict?
+**Game 2: costly fights ($B = 4$, $C = 12$)**
 
-Before you play, work through this with your partner.
+| You \ Opponent | Hawk | Dove |
+|---|---:|---:|
+| Hawk | $-4$ | 4 |
+| Dove | 0 | 2 |
 
-Because B (4) is bigger than C (3), Hawk beats Dove *no matter what your opponent plays*: against a Dove you get 4 (vs. 2 for playing Dove yourself), and against a Hawk you still get 0.5 (vs. 0 for playing Dove). So in a single, anonymous encounter, Hawk is the dominant strategy: theory predicts everyone should end up playing Hawk.
+## What does theory predict?
 
-But notice that mutual Hawk-Hawk (0.5 each) is *worse for both of you* than mutual Dove-Dove (2 each). That means this game has the same structure as the famous Prisoner's Dilemma, with Hawk playing the role of "Defect". One twist: if you and your partner take turns (Hawk/Dove one round, Dove/Hawk the next), you each average (4 + 0)/2 = 2 per round, exactly as much as mutual Dove-Dove. So with these payoffs, taking turns is just as good a way to "cooperate".
+Before you play, work through this with your partner and write down your predictions.
 
-- **Prediction for Game Two** (a new partner every round, i.e. effectively a series of one-off encounters): theory says Hawk should dominate and pay off best.
-- **Prediction for Game One** (the *same* partner, 15 times in a row): think about what happens if you play Hawk against your partner. Might they retaliate next round? If you get stuck trading Hawk-Hawk for the rest of the game, is that better or worse than settling into mutual Dove-Dove? Could you and your partner do as well as mutual Dove in another way? Write down what you think will happen to the *frequency of Hawk play* and to *mean payoff per round* as the 15 rounds go on, before you start.
-- **Prediction for round 15:** you both know the game ends after round 15, so there is no next round in which to be punished. What do you expect people to play in the last round?
+**Game 1 (cheap fights).** Because B (4) is bigger than C (3), Hawk beats Dove *no matter what your opponent plays*: against a Dove you get 4 (vs. 2 for playing Dove), and against a Hawk you still get 0.5 (vs. 0). So theory predicts that Hawk takes over: **100% Hawk**. Notice, though, that mutual Hawk (0.5 each) is worse for both players than mutual Dove (2 each). The ESS is stable, but it is not the best outcome for the group.
+
+**Game 2 (costly fights).** Now C (12) is bigger than B (4). A Hawk does very well among Doves (4 vs. 2), but very badly among Hawks ($-4$ vs. 0). Each strategy does best when it is rare, so neither can take over. Let $p$ be the frequency of Hawks. The average payoffs are:
+
+- Hawk: $p \times (-4) + (1-p) \times 4$
+- Dove: $p \times 0 + (1-p) \times 2$
+
+Setting these equal gives $p^* = B/C = 4/12 = 1/3$. So theory predicts a stable mix with about **33% Hawk**. At that mix, Hawks and Doves both earn $1.33$ per encounter: less than the 2 that everyone would earn if all played Dove.
+
+- **Prediction for the comparison:** what percentage of Hawk play do you expect in Game 1? In Game 2?
+- **Prediction for payoffs in Game 2:** if your class plays Hawk *more* than 33% of the time, who should earn more, the hawkish or the dovish players? What if the class plays Hawk *less* than 33% of the time?
 
 Keep your predictions: we'll come back to them once the live results are in.
 
 ### Hypotheses
 
-Building on the predictions above, the experimental hypothesis for this exercise is that, compared with changing partners (Game Two), playing a repeated partner (Game One) leads to:
+The experimental hypothesis for this exercise is that the frequency of Hawk play is **lower when fights are costly** (Game 2) than when they are cheap (Game 1), as theory predicts (100% vs. 33%).
 
-1. a *lower frequency of Hawk play* (overall, and declining over the 15 rounds), and
-2. a *higher mean payoff per player per round*, because pairs avoid costly Hawk-Hawk encounters.
+The null hypothesis is that the frequency of Hawk play does not differ between the two games.
 
-The null hypothesis is that neither the frequency of Hawk play nor the mean payoff per player differs between the repeated-partner and changing-partner games.
+You play the same partner throughout, so you can remember and respond to each other. The simple model assumes one-off encounters between strangers, so expect some differences from the exact predictions: for example, some pairs may settle into mutual Dove in Game 1, or take turns (Hawk/Dove, then Dove/Hawk) in Game 2. These are good things to discuss afterwards.
 
-Note what we are *not* testing: whether the more hawkish player in a pair earns more. Within any single round Hawk always earns more than Dove (0.5 > 0 against a Hawk, 4 > 2 against a Dove), so the more hawkish player in a pair always ends up with at least as high a total. What repeated play can change is how your partner responds, and so how much *both* of you earn.
+## How today's data collection works
 
-### Instructor setup (before class)
+- Work in **pairs at one computer**. You keep the same partner, and the same **Pair ID**, for both games.
+- There are **two spreadsheets**, one for each game. The links are on itslearning. Make sure you are in the right one for the game you are playing.
+- In each spreadsheet, go to the **Data** tab and find your Pair ID row. Agree who is **P1** and who is **P2**.
+- After each round, enter both cards: pick `H` (Hawk) or `D` (Dove) from the drop-down in each cell, or just type the letter. P1's card goes in `R1_P1`, P2's card in `R1_P2`, and so on.
+- Only fill in your own row. Your running scores are in the yellow **P1 score** and **P2 score** columns next to your Pair ID, and update after every round, so there is no arithmetic to do mid-game.
 
-*(Read this section if you are running the session; students can skip ahead to "How today's data collection works".)*
+## GAME ONE: cheap fights (C = 3)
 
-To let the whole class see results build up live, set up one shared spreadsheet before class instead of the old per-round Google Form:
+1. Open the **Game 1** spreadsheet and find your Pair ID row in the Data tab.
+2. Hide your hand. When the instructor says "reveal!", show your choice at the same time as your partner: **fist = Hawk**, **open palm = Dove**.
+3. Enter both cards in your row for that round, and check your running score.
+4. Repeat for each round, waiting for the instructor's signal each time. The instructor will decide when the game ends. Try to get the best total you can for yourself, but don't discuss strategy with your partner.
 
-1. Duplicate the "Hawk-Dove Live Results" spreadsheet template (keep one copy per year; reuse and re-share it each time you teach the course). It needs two data tabs and one dashboard tab:
-   - **Game1_Data**: one row per pair, pre-filled with `Pair ID` = 1, 2, 3, ... (enough rows for `number of students / 2`). For each of the 15 rounds, two entry columns (`R1_P1`, `R1_P2`, `R2_P1`, `R2_P2`, ... using `H`/`D`), plus a formula-computed benefit column per round and a `Total_P1_benefit` / `Total_P2_benefit` column, so students never have to do the arithmetic themselves. Keep `B` and `C` in two named cells that the benefit formulas refer to, so you can change the payoffs in future years without editing every formula.
-   - **Game2_Data**: one row per student, pre-filled with `Player ID` = 1, 2, 3, ... up to the class size. For each of the 15 rounds, two entry columns (`R1_self`, `R1_opponent`, ...), the same formula-computed per-round and total benefit columns.
-   - **Live_Dashboard**: charts wired to the data tabs: a line chart of "% Hawk played, by round" for each game, and a scatter chart of "mean hawkishness vs. total benefit" per pair/player for each game (these are the same two charts reproduced from archived data in the [Results of the hawk-dove games] chapter after class).
-2. Set sharing so students can edit without individually logging in (e.g. "anyone with the link can edit"), and share the link at the start of class (projected, or via itsLearning).
-3. Assign Pair IDs (Game 1) and Player IDs (Game 2) before class (e.g. by seat number or an attendance list) rather than letting students choose their own names or team labels. This is what lets everyone's data line up automatically and avoids the messy name-matching problems free-text team names caused in past years.
-4. Project the **Live_Dashboard** tab throughout the activity.
-5. After class, keep the spreadsheet (or an exported copy) as this year's archived dataset for the Results chapter.
+## GAME TWO: costly fights (C = 12)
 
-### How today's data collection works
+1. Open the **Game 2** spreadsheet. Use the **same Pair ID** and the same P1/P2 roles as in Game 1.
+2. Look at the new payoff table: mutual Hawk now costs each of you 4.
+3. Play exactly as in Game 1, entering both cards after each round, until the instructor ends the game.
 
-Instead of filling in a new form after every round, the whole class shares **one live spreadsheet**, projected on the screen as you play:
+## Watching the results live
 
-- You'll be given a **Pair ID** (Game 1) or a **Player ID** (Game 2): use it to find your row. Don't invent your own label; the ID is what lets the spreadsheet combine everyone's results automatically.
-- You only ever type into your own row.
-- Enter cards as single letters: `H` for Hawk, `D` for Dove. The spreadsheet calculates the benefit for you from the payoff table, so there's no arithmetic to do mid-game.
-- Watch the projected screen: two live charts update automatically as the class enters data, so you can see the round-by-round pattern emerge as you play (see "Watching the results live" below).
+Each spreadsheet has a **Live_Dashboard** tab, projected on screen:
 
-### GAME ONE: repeated partner
+- **% playing Hawk, by round**, with the predicted percentage shown as a line (100% in Game 1, 33% in Game 2).
+- **Each player: Hawk play vs payoff**, one point per player: shows whether hawkish or dovish players earned more.
 
-1. Find your assigned partner and note your shared **Pair ID**.
-2. Collect a set of two game cards (Hawk and Dove), one each.
-3. Agree who is recorded as "Player 1" and who is "Player 2" for your pair (it doesn't affect scoring).
-4. Conceal your cards. When the instructor gives the signal ("reveal!"), simultaneously show either card to your partner.
-5. Agree on which card each of you showed, then enter both (`H`/`D`) into your pair's row for that round (one phone or laptop per pair is enough).
-6. Repeat for 15 rounds, waiting for the instructor's signal each time. Try to strategise how to get the best benefit from every round, but don't communicate your strategy with your partner beyond the cards themselves.
-7. At the end, check your row: the spreadsheet shows each player's total benefit across all 15 rounds. Divide by 15 to get your mean payoff per round, and compare it with the class average and, later, with Game Two. (Do not just ask who "won" within your pair: the more hawkish player always does, for the reason given under Hypotheses.)
-
-::: {.do-something}
-**No wifi?** Jot your results on paper first (round, your card, partner's card) and enter them all at once at the end; the live chart will simply catch up when you do.
-:::
-
-### GAME TWO: changing partners every round
-
-To swap partners quickly with a large class, use a **rotating circle**: half the class forms an inner circle facing outward, the other half forms an outer circle facing inward, so everyone starts facing one partner.
-
-1. Find your assigned **Player ID** and starting position in the circle.
-2. Play a round exactly as in Game One: conceal your card, reveal on the instructor's signal, agree on both cards played.
-3. Enter your own card and your opponent's card (`H`/`D`) into your row for that round.
-4. When the instructor calls "rotate", everyone in the **outer circle** shifts one position to their left. You now face a new partner for the next round.
-5. Repeat for 15 rounds. Because you rotate through the circle, you meet a new person every round without any time lost searching for a free partner.
-
-A double circle gives each person (class size / 2) different partners, so 15 distinct partners needs **at least 30 students**. With a smaller class, either play only (class size / 2) rounds, or carry on and note that some partners will be met twice (and discuss whether that matters).
-
-### Watching the results live
-
-As you play, two charts update automatically on the projected screen:
-
-- **% playing Hawk, by round**: lets you see whether hawkish play increases, decreases, or stays flat as the rounds go by.
-- **Total benefit vs. mean hawkishness**, one point per pair/player: lets you see, once the game finishes, whether being more hawkish or more dovish paid off better.
-
-We'll pause after each game to look at these together before moving on to the next part.
+We'll look at Game 1's dashboard before starting Game 2, then compare the two at the end.
 
 ## Summarise and discuss results
 
 Before looking at the final numbers, revisit the predictions you wrote down earlier.
 
-- Did the % Hawk trend in Game One and Game Two match what you predicted?
-- Did the total-benefit-vs-hawkishness pattern support the one-shot theory prediction (Hawk pays off best), or the repeated-game reciprocity argument (Dove pays off best when you keep meeting the same partner)?
-- Which game, if either, better matches what you'd expect from a species whose individuals encounter each other only once versus a species that lives in small, stable social groups?
-- Did you or your partner take turns (Hawk/Dove, then Dove/Hawk)? What happened in round 15?
-- Discuss as a class what would likely happen if you increased or decreased the relative value of the benefit (B) compared with the cost (C): would that change which strategy dominates in a one-off encounter? (Hint: see the box above on $p^* = B/C$.)
+- Did Hawk play fall when fights became costly? How close was each game to its prediction (100% and 33%)?
+- Why might Game 1 have fallen short of 100% Hawk, even though Hawk always earns more in a single encounter?
+- In Game 2, did hawkish or dovish players earn more? How does that relate to whether your class was above or below 33% Hawk?
+- Did any pairs take turns? Why does taking turns pay (on average) more than the mixed ESS in Game 2?
+- What would happen to the frequency of Hawks if fights became even more costly (say $C = 40$)? What does that suggest about animals with dangerous weapons, such as antlers or venom?
 
-The full analysis of the actual class data, including how the live charts you just watched connect to the underlying theory, is worked through in detail in the [Results of the hawk-dove games] chapter.
+A worked analysis of data from an earlier version of this practical (2022, which compared a fixed partner with changing partners at $C = 3$) is in the [Results of the hawk-dove games] chapter.
 
 ## Acknowledgement
 
-This exercise is taken from https://www.jove.com/science-education/10611/group-behaviour
+This exercise is adapted from https://www.jove.com/science-education/10611/group-behaviour
 
 ## Takeaways
 
-- With B > C, a single anonymous encounter is won by playing Hawk, but repeated encounters with the same partner change the incentives, because mutual Hawk-Hawk is worse for both players than mutual Dove-Dove.
-- Collecting and displaying data live, as a class, makes it possible to test a theoretical prediction in real time rather than waiting until after the session.
-- Game outcomes depend on the structure of the interaction (one-off vs. repeated), not just on the payoffs themselves.
-- When the cost of fighting exceeds the value of the resource (C > B), the ESS is a mix of Hawks and Doves, with Hawk frequency p* = B/C.
+- The ESS depends on the costs and benefits: with $B > C$, Hawk takes over; with $C > B$, a stable mix evolves with Hawks at frequency $p^* = B/C$.
+- Raising the cost of fighting relative to the prize favours restraint.
+- Stable does not mean best: in both games, everyone would earn more if all played Dove, yet a population of Doves can be invaded by Hawks.
+- In the mix, each strategy does best when rare (negative frequency dependence), which is what keeps the mix stable.
 
 ### Optional: running a live dashboard in R
 
-If you're comfortable with R, you can draw the "% playing Hawk, by round" chart yourself from the shared spreadsheet using the `googlesheets4` package, instead of (or alongside) the spreadsheet's own charts. This is optional: the built-in spreadsheet charts are enough to run the session. The code assumes the column names in the instructor setup above (`R1_P1`, `R1_P2`, ... for Game 1).
+If you're comfortable with R, you can draw the "% playing Hawk, by round" chart yourself from a game's spreadsheet using the `googlesheets4` package. This is optional: the built-in spreadsheet charts are enough to run the session.
 
 ```{r hawkdove-live-dashboard, eval = FALSE, echo = TRUE}
 library(googlesheets4)
@@ -186,22 +166,23 @@ library(ggplot2)
 
 # A publicly-editable sheet can be read without signing in:
 gs4_deauth()
-sheet_url <- "PASTE_THIS_YEAR'S_LIVE_SHEET_URL_HERE"
+sheet_url <- "PASTE_THE_GAME_SHEET_URL_HERE"
 
 # Re-run from here every 10-15 seconds during class to refresh the chart.
-game1 <- read_sheet(sheet_url, sheet = "Game1_Data")
+game <- read_sheet(sheet_url, sheet = "Data")
 
 # One row per pair, round and player, with the card played (H or D)
-game1_long <- game1 %>%
+game_long <- game %>%
   select(matches("^R[0-9]+_P[12]$")) %>%
   pivot_longer(everything(),
                names_to = c("round", "player"),
                names_pattern = "R([0-9]+)_(P[12])",
                values_to = "card") %>%
+  mutate(card = toupper(card)) %>%
   filter(card %in% c("H", "D")) %>%
   mutate(round = as.numeric(round))
 
-hawk_by_round <- game1_long %>%
+hawk_by_round <- game_long %>%
   group_by(round) %>%
   summarise(percent_hawk = 100 * mean(card == "H"))
 
