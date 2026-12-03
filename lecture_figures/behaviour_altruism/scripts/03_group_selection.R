@@ -77,9 +77,9 @@ shp  <- c(alt = 16, self = 17)
 
 p <- ggplot() +
   # block headers and divider
-  annotate("text", x = mean(xa), y = 3.92, label = "A  Altruism can’t invade", family = fam,
+  annotate("text", x = mean(xa), y = 3.92, label = "A  Altruism can't invade", family = fam,
            fontface = "bold", size = 5.6, colour = bb512$forest) +
-  annotate("text", x = mean(xb), y = 3.92, label = "B  Altruism can’t persist", family = fam,
+  annotate("text", x = mean(xb), y = 3.92, label = "B  Altruism can't persist", family = fam,
            fontface = "bold", size = 5.6, colour = bb512$forest) +
   annotate("segment", x = divider, xend = divider, y = 0.75, yend = 4.05,
            colour = bb512$grid, linewidth = 0.8) +
