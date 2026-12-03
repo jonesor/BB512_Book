@@ -5,15 +5,16 @@ source("R/theme_bb512.R")
 library(ggplot2)
 fam <- "Avenir Next"
 # "Average sibling": a worker raising equal numbers of sisters and brothers (queen mated once).
+# Multiple mating (sister r = 1/4 + 1/(2k), 0.30 for k = 10) is in the speaker notes, not the figure.
 d <- data.frame(who = c("Own daughter", "Sister\n(queen mated once)", "Brother",
-                        "Average sibling\n(\u00bd sisters, \u00bd brothers)", "Sister\n(queen mated 10 times)"),
-                r = c(0.5, 0.75, 0.25, (0.75 + 0.25) / 2, 0.25 + 0.5 / 10),
-                hl = c("ref", "hl", "ctx", "ctx", "ctx"))
+                        "Average sibling\n(\u00bd sisters, \u00bd brothers)"),
+                r = c(0.5, 0.75, 0.25, (0.75 + 0.25) / 2),
+                hl = c("ref", "hl", "ctx", "ctx"))
 d$who <- factor(d$who, levels = rev(d$who))
 p <- ggplot(d, aes(r, who, fill = hl)) +
   geom_col(width = 0.6) +
   geom_vline(xintercept = 0.5, linetype = "dashed", colour = bb512$grey, linewidth = 0.6) +
-  annotate("label", x = 0.5, y = 5.75, label = "own offspring", family = fam, size = 4.6,
+  annotate("label", x = 0.5, y = 4.75, label = "own offspring", family = fam, size = 4.6,
            colour = bb512$grey, fill = bb512$bg, label.size = 0, hjust = 0.5) +
   geom_label(aes(x = r + 0.015, label = sprintf("%.2f", r)), hjust = 0, family = fam, size = 5.3,
              colour = bb512$ink, fontface = "bold", fill = bb512$bg, label.size = 0,
